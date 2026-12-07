@@ -1,0 +1,310 @@
+/* مغامرة المأمون — طبقة V38 (plus.css): المأمون الحي، تحدي النطق، زر الموسيقى */
+/* ============ 1) المأمون الحي ============ */
+.plus-mascot{position:relative;display:flex;justify-content:center;align-items:flex-end;width:100%;animation:plusBreath 3.6s ease-in-out infinite;transform-origin:50% 100%}
+.plus-mbody{display:block;position:relative;transform-origin:50% 100%;will-change:transform}
+.plus-mbody img{display:block;margin:auto}
+/* نُلغي قفزة النسخة القديمة لأن الحركات الجديدة أغنى */
+.plus-on .coach img,.plus-on .coach img.happy,.plus-on .coach img.think{animation:none}
+@keyframes plusBreath{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-5px) scale(1.012,.995)}}
+/* أثناء الكلام: يهتز المأمون بخفة كأنه يتكلم */
+body.plus-talking .screen.active .plus-mascot{animation:plusTalk .32s ease-in-out infinite alternate}
+@keyframes plusTalk{0%{transform:translateY(0) scale(1,1) rotate(-.6deg)}100%{transform:translateY(-3px) scale(1.01,1.025) rotate(.6deg)}}
+.plus-mbody.m-jump{animation:mJump .6s cubic-bezier(.3,1.5,.5,1)}
+@keyframes mJump{0%{transform:translateY(0) scale(1,1)}20%{transform:translateY(0) scale(1.08,.9)}50%{transform:translateY(-26px) scale(.95,1.06)}80%{transform:translateY(0) scale(1.05,.95)}100%{transform:none}}
+.plus-mbody.m-wiggle{animation:mWiggle .7s ease}
+@keyframes mWiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-7deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(2deg)}}
+.plus-mbody.m-spin{animation:mSpin .9s ease}
+@keyframes mSpin{0%{transform:none}40%{transform:translateY(-34px) rotateY(180deg)}80%{transform:translateY(0) rotateY(360deg)}100%{transform:none}}
+.plus-mbody.m-wave{animation:mWave 1.2s ease}
+@keyframes mWave{0%,100%{transform:rotate(0)}15%{transform:rotate(-9deg)}30%{transform:rotate(7deg)}45%{transform:rotate(-7deg)}60%{transform:rotate(5deg)}75%{transform:rotate(-3deg)}}
+.plus-mbody.m-cheer{animation:mCheer 1.2s ease}
+@keyframes mCheer{0%,100%{transform:none}15%{transform:translateY(-30px) scale(1.06)}30%{transform:none}45%{transform:translateY(-22px) scale(1.04)}60%{transform:none}}
+.plus-mbody.m-listen{animation:mListen 1.4s ease-in-out infinite}
+@keyframes mListen{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(-1deg) translateY(-3px)}}
+
+/* فقاعة الكلام */
+.plus-bubble{position:absolute;z-index:20;top:-6px;left:50%;transform:translate(-50%,-100%) scale(.4);opacity:0;pointer-events:none;background:#fff;color:#123d67;border:3px solid #f3c952;border-radius:20px;padding:8px 14px;font-weight:900;font-size:18px;line-height:1.5;white-space:nowrap;max-width:280px;text-overflow:ellipsis;overflow:hidden;box-shadow:0 10px 24px rgba(18,61,103,.22);font-family:var(--learn,inherit);transition:transform .25s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.plus-bubble::after{content:'';position:absolute;bottom:-11px;left:50%;margin-left:-9px;border:9px solid transparent;border-top-color:#f3c952;border-bottom:0}
+.plus-bubble.show{opacity:1;transform:translate(-50%,-100%) scale(1)}
+.coach .plus-mascot{margin-top:34px}
+.coach .plus-bubble{font-size:16px;padding:6px 12px}
+/* مدرّب أكبر على شاشات اللابتوب والآيباد */
+
+/* ============ 3) تحدي النطق ============ */
+.plus-say{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;margin:2px 0 8px}
+.plus-say-btn{display:inline-flex;align-items:center;gap:8px;border:3px solid #ff8a65!important;background:#fff4ef!important;color:#a3381a!important;font-weight:900}
+.plus-say-btn .mic{font-size:1.2em}
+.plus-say-btn.listening{background:#ffe1d8!important;animation:micPulse 1s ease-in-out infinite}
+@keyframes micPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,99,71,.5)}50%{box-shadow:0 0 0 12px rgba(255,99,71,0)}}
+.plus-say-res{text-align:center;min-height:0;font-size:17px;color:#123d67}
+.plus-say-res b{display:block;font-family:var(--learn,inherit);font-size:20px}
+.plus-say-res .gloss{display:block}
+.plus-say-stars{display:flex;justify-content:center;gap:4px}
+.plus-say-stars span{font-size:34px;color:#d6dde4;line-height:1}
+.plus-say-stars span.on{color:#f3b81d;animation:starPop .5s cubic-bezier(.3,1.6,.5,1) both;text-shadow:0 3px 0 #c58a00}
+@keyframes starPop{0%{transform:scale(0) rotate(-90deg)}100%{transform:scale(1) rotate(0)}}
+.plus-heard{display:block;color:#6b7f93;font-size:14px;margin-top:2px}
+.plus-heard span{font-family:var(--learn,inherit)}
+.plus-listen{display:inline-block;color:#c2410c;font-weight:900;animation:blink 1s ease-in-out infinite}
+@keyframes blink{50%{opacity:.45}}
+
+/* ============ 4) زر الموسيقى ============ */
+.plus-music-btn.off{opacity:.8;position:relative}
+.plus-music-btn.off::after{content:'';position:absolute;left:22%;right:22%;top:50%;height:3px;background:currentColor;transform:rotate(-40deg);border-radius:2px}
+
+.plus-music-btn{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;color:#fff}
+@media (prefers-reduced-motion: reduce){.plus-mascot,.plus-mbody{animation:none!important}}
+
+/* V38.2: مربع السماعة كان يكبر ويصغر كله (ويخرج عن حدود البطاقة). الآن المربع ثابت،
+   وتنبض فقط هالة ناعمة خلف السماعة */
+.activity-target.listen-target{animation:none!important;transform:none!important;position:relative;overflow:hidden;isolation:isolate}
+.activity-target.listen-target::before{content:'';position:absolute;left:50%;top:50%;width:1.6em;height:1.6em;margin:-.8em 0 0 -.8em;border-radius:50%;background:radial-gradient(circle,rgba(25,167,216,.28),rgba(25,167,216,0) 70%);z-index:-1;animation:earGlow 2.2s ease-in-out infinite}
+@keyframes earGlow{0%,100%{transform:scale(.85);opacity:.55}50%{transform:scale(1.15);opacity:1}}
+@media (prefers-reduced-motion: reduce){.activity-target.listen-target::before{animation:none}}
+
+/* V38.3: صورة وجه المأمون في دائرة اسم الطالب */
+.profile-chip img[src*="mascot-face"]{object-fit:cover;object-position:center;background:#fff;border:2px solid rgba(255,255,255,.85)}
+
+/* V38.4: رقم المهمة صار شارة صغيرة على زاوية الدائرة بدل دائرة مستقلة تحتها
+   (كانت تبدو كنقاط إضافية بعد وضع المهام على طريق الخرز) */
+#mapBox .path-dot.stage-checkpoint::after{top:-6px!important;left:auto!important;right:-6px!important;transform:none!important;width:16px!important;height:16px!important;min-width:16px!important;font-size:10px!important;line-height:16px!important;padding:0!important;border-width:1.5px!important}
+@media (max-width:760px){#mapBox .path-dot.stage-checkpoint::after{display:none!important}}
+
+/* V38.5: خرز الوصلات الجديدة بين الجزر (بنفس شكل الخرز المرسوم في الخريطة) */
+#mapBox .map-beads{position:absolute;inset:0;pointer-events:none;z-index:2}
+#mapBox .map-beads i{position:absolute;width:1.15%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 40% 35%,#fffdf3 0 35%,#f6e7b8 60%,#d9a94a 100%);box-shadow:0 1px 2px rgba(0,40,70,.35)}
+
+/* V38.6: دوائر المهام بين الجزر أصغر (حوالي 75٪ من حجمها السابق) */
+#mapBox .path-dot.stage-checkpoint{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important}
+#mapBox .path-dot.stage-checkpoint span{width:26px!important;height:26px!important;min-width:26px!important;min-height:26px!important;border-width:2px!important;font-size:11px!important;box-shadow:0 0 0 2px #737f8a,0 4px 0 #48515a,0 7px 10px rgba(0,0,0,.3)!important}
+#mapBox .path-dot.done span{box-shadow:0 0 0 2px #dfffe8,0 4px 0 #0d7538,0 7px 10px rgba(0,0,0,.25)!important}
+#mapBox .path-dot.stage-checkpoint::before{width:26px!important;height:7px!important}
+#mapBox .path-dot.stage-checkpoint::after{width:13px!important;height:13px!important;min-width:13px!important;font-size:8px!important;line-height:13px!important;top:-4px!important;right:-4px!important}
+@media (max-width:760px){
+ #mapBox .path-dot.stage-checkpoint{width:24px!important;height:24px!important;min-width:24px!important;min-height:24px!important}
+ #mapBox .path-dot.stage-checkpoint span{width:17px!important;height:17px!important;min-width:17px!important;min-height:17px!important;font-size:8px!important;border-width:1.5px!important}
+}
+
+/* ================= V38.7: الصفحة الرئيسية — مقاسات مرتبة و9 محطات ================= */
+#startScreen.h38-start{display:none;flex-direction:column;min-height:100vh;min-height:100svh;padding:12px 18px 6px;gap:10px;background:radial-gradient(circle at 75% 10%,#1c7fb0 0%,#0d5b8c 45%,#073e66 100%);direction:rtl;overflow-x:hidden}
+#startScreen.h38-start.active{display:flex}
+#startScreen .h38-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#startScreen .h38-brand{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:8px 16px 8px 12px;box-shadow:0 8px 20px rgba(0,30,60,.25)}
+#startScreen .h38-brand img{width:44px;height:44px;object-fit:contain}
+#startScreen .h38-brand b{display:block;color:#0e3d66;font-size:18px;line-height:1.3}
+#startScreen .h38-brand span{display:block;color:#0f9daa;font-size:12px;font-weight:800}
+#startScreen .h38-icon{width:46px;height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);font-size:22px;cursor:pointer}
+#startScreen .h38-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(340px,410px) minmax(0,1fr);gap:16px;align-items:stretch}
+/* اللوحة اليمنى */
+#startScreen .h38-panel{display:flex;flex-direction:column;gap:10px;min-height:0;background:linear-gradient(160deg,#fffef8,#fff6dc);border:3px solid #e9c25a;border-radius:24px;padding:14px;box-shadow:0 18px 40px rgba(0,25,50,.3);overflow:auto;scrollbar-width:none}
+#startScreen .h38-panel::-webkit-scrollbar{display:none}
+#startScreen .h38-hero{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center}
+#startScreen .h38-mascot{width:96px;height:132px;object-fit:contain;object-position:bottom;filter:drop-shadow(0 8px 10px rgba(20,60,90,.2))}
+#startScreen .h38-eyebrow{display:inline-block;font-size:12px;font-weight:900;color:#8a5a00;background:#fff1c2;border-radius:999px;padding:3px 10px}
+#startScreen .h38-copy h1{margin:6px 0 4px;font-size:clamp(22px,2.1vw,30px);line-height:1.25;color:#0e3d66}
+#startScreen .h38-copy h1 span{color:#0f8fb0}
+#startScreen .h38-copy p{margin:0;font-size:13px;line-height:1.7;color:#35506a}
+#startScreen .h38-copy .h38-en{font-size:11px;color:#6b8296;margin-top:2px}
+#startScreen .h38-title{display:flex;align-items:center;gap:8px;color:#0e3d66;font-size:14px}
+#startScreen .h38-title span{flex:1;height:2px;background:linear-gradient(90deg,transparent,#e2b54a,transparent)}
+#startScreen .h38-stops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#startScreen .h38-stops li{position:relative;display:grid;grid-template-columns:26px 1fr;grid-template-rows:auto auto;column-gap:4px;align-items:center;min-height:50px;padding:6px 8px 6px 6px;background:#fff;border:1px solid #eadfc7;border-radius:14px;box-shadow:0 3px 8px rgba(25,66,90,.07)}
+#startScreen .h38-stops li i{position:absolute;top:-7px;right:-5px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:900;background:#ffd862;border:2px solid #d69e17;color:#503500}
+#startScreen .h38-stops .ic{grid-row:1/3;font-size:22px;line-height:1;text-align:center}
+#startScreen .h38-stops b{font-size:12px;line-height:1.3;color:#0e3d66}
+#startScreen .h38-stops small{font-size:10px;line-height:1.3;color:#8c6a1e}
+#startScreen .h38-stops li.goal{background:linear-gradient(180deg,#fffbe6,#ffecaa);border-color:#e8c75f}
+#startScreen .h38-stops li.goal i{background:#fff;color:#c58a00}
+/* الأزرار: نفس الارتفاع والعرض */
+#startScreen .h38-actions{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+#startScreen .h38-actions .big-btn{margin:0!important;min-height:48px!important;height:auto;border-radius:16px!important;font-size:16px!important;padding:8px 10px!important;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;box-sizing:border-box;line-height:1.2;transform:none}
+#startScreen .h38-actions .h38-primary{min-height:56px!important;font-size:21px!important}
+#startScreen .h38-row{display:flex;gap:8px}
+#startScreen .h38-row .big-btn{flex:1 1 0;min-width:0;font-size:14px!important;white-space:nowrap}
+#startScreen .h38-row .h38-ai{background:linear-gradient(180deg,#3f8fe0,#1f63b8)!important;color:#fff!important}
+#startScreen .h38-actions .resume-box{margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+#startScreen .h38-actions .resume-box .big-btn{min-height:56px!important;flex-direction:column;gap:0;background:linear-gradient(180deg,#3f8fe0,#1f63b8)!important;color:#fff!important}
+#startScreen .h38-actions .resume-box .big-btn span{font-size:13px}
+#startScreen .h38-actions .resume-box .big-btn strong{font-size:19px}
+#startScreen .h38-panel .voice-banner{font-size:11px;margin:0}
+/* الخريطة: تظهر كاملة بأبعادها الحقيقية */
+#startScreen .h38-map{min-height:0;display:flex;align-items:center;justify-content:center}
+#startScreen .h38-mapbox{position:relative;aspect-ratio:2560/1517;width:min(100%,calc((100vh - 118px) * 1.6876));border-radius:24px;overflow:hidden;border:3px solid rgba(255,255,255,.75);box-shadow:0 18px 40px rgba(0,25,50,.35)}
+#startScreen .h38-mapbox img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#startScreen .h38-pins{position:absolute;inset:0;pointer-events:none}
+#startScreen .h38-pin{position:absolute;transform:translate(-50%,-50%);width:clamp(20px,2.4vw,32px);height:clamp(20px,2.4vw,32px);border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:clamp(11px,1.15vw,16px);color:#503500;background:radial-gradient(circle at 35% 30%,#fff3b8,#ffd24a 60%,#d99a12);border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+#startScreen .h38-pin.goal{background:radial-gradient(circle at 35% 30%,#fff,#ffe58a 60%,#e2a100);color:#c26f00}
+#startScreen .h38-map-label{position:absolute;top:10px;right:12px;background:rgba(7,50,90,.85);color:#fff;font-weight:900;font-size:14px;padding:6px 12px;border-radius:999px}
+#startScreen .h38-credit{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;color:#cfe6f5;font-size:12px}
+#startScreen .h38-credit b{color:#ffe9b0}
+#startScreen .h38-credit i{font-style:normal;color:#ffd24a}
+#startScreen .h38-credit em{font-style:normal;background:rgba(255,255,255,.15);padding:1px 8px;border-radius:999px;color:#fff}
+/* شاشات قصيرة (لابتوب صغير): نخفي سطر الشرح فقط */
+@media (min-width:901px) and (max-height:640px){#startScreen .h38-copy p{display:none}#startScreen .h38-mascot{height:96px}#startScreen .h38-hero{grid-template-columns:72px 1fr}#startScreen .h38-mascot{width:72px}}
+/* آيباد عمودي وجوال: عمود واحد */
+@media (max-width:900px){
+ #startScreen .h38-main{grid-template-columns:1fr}
+ #startScreen .h38-panel{overflow:visible}
+ #startScreen .h38-mapbox{width:100%}
+}
+@media (max-width:520px){
+ #startScreen.h38-start{padding:8px 10px}
+ #startScreen .h38-brand b{font-size:14px}#startScreen .h38-brand span{font-size:10px}
+ #startScreen .h38-stops b{font-size:10.5px}#startScreen .h38-stops small{font-size:9px}#startScreen .h38-stops .ic{font-size:18px}
+ #startScreen .h38-stops li{grid-template-columns:20px 1fr;padding:5px 5px 5px 4px}
+ #startScreen .h38-row{flex-wrap:wrap}#startScreen .h38-row .big-btn{flex:1 1 40%}
+}
+#startScreen #heroAiBtn::before{margin-left:4px}
+/* اللوحة بارتفاع محتواها (بدون فراغ كبير)، والخريطة بنفس ارتفاعها تقريبًا */
+@media (min-width:901px){
+ #startScreen .h38-main{align-items:center}
+ #startScreen .h38-panel{max-height:100%}
+ #startScreen .h38-actions{margin-top:4px}
+}
+
+/* V38.11: الحرف المطلوب في «صيد الحروف» كان أبيض على ذهبي فاتح فلا تظهر نقطته (ذ، ز، ش…).
+   صار كحليًا غامقًا على قرص فاتح، بحجم أكبر */
+#stageScreen .hunt-letter{background:radial-gradient(circle at 35% 28%,#ffffff 0 35%,#fff3c4 70%,#ffd84d 100%)!important;color:#0b3a66!important;font-weight:700!important;text-shadow:none!important;font-size:52px!important;line-height:1.6!important;display:grid!important;place-items:center!important;padding:0!important;overflow:hidden}
+@media (max-width:760px){#stageScreen .hunt-letter{font-size:36px!important}}
+
+/* V38.12: لا فراغ فوق المحتوى — يبدأ من الأعلى مباشرة، واللوحة أقصر في الشاشات المتوسطة */
+@media (min-width:901px){
+ #startScreen .h38-main{align-items:start!important}
+ #startScreen .h38-map{align-items:flex-start}
+ #startScreen .h38-mapbox{width:min(100%,calc((100vh - 110px) * 1.6876))}
+}
+@media (min-width:901px) and (max-height:760px){
+ #startScreen .h38-copy p{display:none}
+ #startScreen .h38-hero{grid-template-columns:70px 1fr}
+ #startScreen .h38-mascot{width:70px;height:92px}
+ #startScreen .h38-copy h1{font-size:24px;margin:4px 0 0}
+ #startScreen .h38-stops li{min-height:44px;padding:4px 6px 4px 4px}
+ #startScreen .h38-actions .h38-primary,#startScreen .h38-actions .resume-box .big-btn{min-height:48px!important;font-size:19px!important}
+ #startScreen .h38-actions .resume-box .big-btn strong{font-size:17px}
+ #startScreen .h38-actions .big-btn{min-height:42px!important}
+}
+@media (min-width:901px){#startScreen .h38-main{flex:0 1 auto}#startScreen .h38-credit{margin-top:4px}}
+#startScreen .h38-actions .resume-box .big-btn{padding:6px 10px!important;min-height:56px!important}
+
+/* V38.15: رجعنا اللوحة بطول محتواها (فهمت طلب «الطول للآخر» خطأ في V38.14) */
+/* زر «متابعة رحلتي» بنفس ارتفاع «ابدأ المغامرة» حتى لا يتداخل مع المحطات */
+#startScreen .h38-actions .resume-journey-btn{min-height:56px!important;padding:5px 12px!important;border-width:2px!important;border-bottom-width:4px!important;box-shadow:0 4px 0 #06477c,0 8px 14px rgba(0,58,105,.2)!important;font-size:13px!important}
+#startScreen .h38-actions .resume-journey-btn strong{font-size:19px!important}
+@media (min-width:901px) and (max-height:760px){#startScreen .h38-actions .resume-journey-btn{min-height:48px!important}#startScreen .h38-actions .resume-journey-btn strong{font-size:17px!important}#startScreen .h38-eyebrow{display:none}}
+
+/* V38.15: شريط الشعار الأبيض يمتد بعرض الصفحة حتى زر لوحة الإدارة */
+#startScreen .h38-top{background:#fff;border-radius:18px;padding:6px 8px 6px 16px;box-shadow:0 8px 20px rgba(0,30,60,.25)}
+#startScreen .h38-brand{flex:1;background:none;box-shadow:none;padding:0}
+#startScreen .h38-icon{background:#eef6fc;border:1px solid #cfe2f1}
+
+/* ================= V39: مختبر المعلمة ================= */
+#overlayCard.tl-wide{width:min(760px,96vw);max-width:760px}
+.tl-picker h2{margin:0 0 4px}
+.tl-letters{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:8px 0}
+.tl-l{font-family:var(--learn);font-size:24px;font-weight:700;height:44px;border-radius:12px;border:2px solid #d6e6f2;background:#fff;color:#0b3a66;cursor:pointer}
+.tl-l.sel{background:#0b3a66;color:#fff;border-color:#0b3a66}
+.tl-marks{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}
+.tl-m{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border-radius:12px;border:2px solid #eadfc7;background:#fffaf0;cursor:pointer}
+.tl-m b{font-family:var(--learn);font-size:26px;line-height:1.5;color:#0b3a66}
+.tl-m small{font-size:11px;color:#8c6a1e;font-weight:800}
+.tl-m.sel{border-color:#d69e17;background:#fff0b8;box-shadow:0 0 0 3px rgba(243,201,82,.45)}
+.tl-preview{display:flex;align-items:center;gap:14px;background:#eef8fd;border-radius:14px;padding:8px 12px;margin:6px 0}
+.tl-preview .tl-big{font-size:52px}
+.tl-preview b{display:block;color:#0b3a66}.tl-preview small{display:block;color:#47637b;font-size:13px;line-height:1.6;font-family:var(--learn)}
+.tl-big{font-family:var(--learn);font-weight:700;color:#0b3a66;line-height:1.4}
+.tl-assign{display:flex;align-items:center;gap:8px;margin:6px 0}.tl-assign select{flex:1;padding:8px;border-radius:10px;border:1px solid #cfdfe9;font-size:15px}
+@media (max-width:640px){.tl-letters{grid-template-columns:repeat(7,1fr)}.tl-marks{grid-template-columns:repeat(2,1fr)}}
+/* الجلسة */
+.tl-intro{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.tl-hero{font-family:var(--learn);font-size:110px;line-height:1.3;color:#0b3a66;background:radial-gradient(circle,#fff 0 55%,#fff3c4 100%);border:5px solid #f3c952;border-radius:50%;width:190px;height:190px;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,40,80,.18)}
+.tl-examples{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:720px}
+.tl-ex{display:flex;align-items:center;gap:6px;background:#fff;border:2px solid #d6e6f2;border-radius:14px;padding:6px 12px;cursor:pointer}
+.tl-ex span{font-size:26px}.tl-ex b{font-family:var(--learn);font-size:26px;color:#0b3a66;font-weight:700}
+mark.tl-hit{background:#ffe27a;color:#a3360b;border-radius:8px;padding:0 2px}
+.tl-word-tiles{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tl-tile{font-family:var(--learn);font-size:46px;min-width:74px;height:86px;border-radius:18px;border:3px solid #cfe3ea;background:#fff;color:#0b3a66;cursor:pointer;box-shadow:0 6px 0 #d6e8ed}
+.tl-tile.good{background:#e9f9ef;border-color:#2dbb5f;box-shadow:0 6px 0 #1f9a4c}.tl-tile.bad{background:#ffeceb;border-color:#e46b6b;animation:mWiggle .5s}
+.tl-mark-box{display:flex;justify-content:center;margin:8px 0}.tl-mark-box .tl-big{font-size:96px;min-width:150px;text-align:center;background:#fff;border:3px dashed #9cc7e0;border-radius:24px}
+/* واجب المعلمة على الخريطة */
+.tl-task-chip{display:flex;flex-direction:column;align-items:center;width:100%;margin:0 0 8px;padding:8px;border-radius:16px;border:2px solid #e9b93a;background:linear-gradient(180deg,#fff8dc,#ffe9a6);cursor:pointer;animation:tlPulse 2s ease-in-out infinite}
+.tl-task-chip span{font-size:12px;font-weight:900;color:#8a5a00}.tl-task-chip b{font-family:var(--learn);font-size:34px;color:#0b3a66;line-height:1.4}.tl-task-chip small{font-size:11px;color:#6b5320}
+@keyframes tlPulse{0%,100%{box-shadow:0 0 0 0 rgba(233,185,58,.5)}50%{box-shadow:0 0 0 8px rgba(233,185,58,0)}}
+.tl-lab-row{gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.tl-admin .tl-cell{font-family:var(--learn);font-size:26px;color:#0b3a66}
+.tl-report{margin-top:10px;padding:10px;border-radius:14px;background:#f6fbff;border:1px solid #d6e6f2}
+.tl-report h3{margin:0 0 6px}.tl-res{display:flex;flex-wrap:wrap;gap:6px}
+.tl-res span{display:flex;flex-direction:column;align-items:center;min-width:64px;padding:4px 8px;border-radius:12px;background:#fff;border:2px solid #d6e6f2;font-weight:800}
+.tl-res span b{font-family:var(--learn);font-size:24px}.tl-res span small{font-size:10px;color:#6b8296}
+.tl-res span.ok{border-color:#2dbb5f}.tl-res span.no{border-color:#e9b93a}
+#overlayCard.tl-wide{max-height:92vh;overflow-y:auto}.tl-picker .form-actions{position:sticky;bottom:-2px;background:inherit;padding-top:8px}
+
+/* ================= V40: خذ بيدي لأزهر ================= */
+.az-home{display:flex;flex-direction:column;gap:10px}
+.az-banner{text-align:center;background:linear-gradient(180deg,#eaf7ee,#d5f0de);border:2px solid #7fcf98;border-radius:18px;padding:10px}
+.az-banner b{display:block;font-size:24px;color:#14653a;font-family:var(--learn)}.az-banner span{color:#2c5b40;font-family:var(--learn)}
+.az-gtitle{margin:6px 0 0;color:#0b3a66;font-family:var(--learn)}
+.az-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
+.az-letter{display:flex;flex-direction:column;align-items:center;padding:6px;border-radius:16px;border:2px solid #d6e6f2;background:#fff;cursor:pointer;box-shadow:0 4px 0 #d6e8ed}
+.az-letter b{font-family:var(--learn);font-size:38px;line-height:1.4;color:#0b3a66}.az-letter small{font-size:11px;color:#c58a00;letter-spacing:1px}
+.az-letter.done{border-color:#2dbb5f;background:#effbf2}
+.az-spot{display:grid;grid-template-columns:repeat(4,minmax(64px,90px));gap:8px;justify-content:center;margin:10px 0}
+.az-secret{display:grid;grid-template-columns:repeat(4,minmax(64px,90px));gap:6px;justify-content:center;margin:10px 0}
+.az-cell{font-family:var(--learn);font-size:40px;height:76px;border-radius:16px;border:3px solid #cfe3ea;background:#fff;color:#0b3a66;cursor:pointer;box-shadow:0 5px 0 #d6e8ed;line-height:1.3}
+.az-cell.on{background:#ffe27a;border-color:#e2a100;box-shadow:0 5px 0 #c58a00}
+.az-cell.sel{background:#dff1ff;border-color:#19a7d8}
+.az-cell.found{background:#c9f2d6;border-color:#2dbb5f;box-shadow:0 5px 0 #1f9a4c}
+.az-count{text-align:center;font-weight:900;color:#0f8a7a;font-size:20px;margin:0}
+.az-forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:8px 0}
+.az-form{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px;border-radius:16px;background:#fff;border:2px solid #eadfc7;cursor:pointer}
+.az-form b{font-family:var(--learn);font-size:44px;line-height:1.4;color:#0b3a66}.az-form small{color:#8c6a1e;font-weight:800;font-family:var(--learn)}.az-form span{font-family:var(--learn);font-size:22px;color:#35506a}
+.az-blank{display:inline-block;min-width:1.2em;border-bottom:4px dashed #e2a100;color:#e2a100}
+.az-words{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:8px 0}
+.az-wcard{display:flex;align-items:center;justify-content:center;gap:6px;background:#fff;border:2px solid #d6e6f2;border-radius:16px;padding:8px}
+.az-wtiles{display:flex;gap:4px}
+.az-t{font-family:var(--learn);font-size:36px;min-width:52px;height:64px;border-radius:50%;border:3px solid transparent;background:#f4f9fc;color:#0b3a66;cursor:pointer;line-height:1.3}
+.az-t.on{border-color:#e46b2b;background:#fff3e6;box-shadow:0 0 0 3px rgba(228,107,43,.25)}
+.az-list{text-align:center;font-family:var(--learn);font-size:22px;color:#0b3a66;margin:4px 0}.az-list span.found{color:#1f9a4c;text-decoration:line-through}
+.az-rate{display:flex;justify-content:center;gap:10px;margin:10px 0}
+.az-rate button{display:flex;flex-direction:column;align-items:center;font-size:40px;padding:6px 12px;border-radius:16px;border:2px solid #d6e6f2;background:#fff;cursor:pointer}
+.az-rate button small{font-size:12px;font-family:var(--learn);color:#35506a}.az-rate button.sel{border-color:#2dbb5f;background:#effbf2}
+.az-eval{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px auto;max-width:560px}
+.az-eval div{background:#fff;border:2px solid #eadfc7;border-radius:14px;padding:8px}.az-eval b{display:block;color:#0b3a66}.az-eval span{font-family:var(--learn);color:#35506a}
+.az-opinion{margin:8px auto;text-align:center}.az-opinion div{display:flex;justify-content:center;gap:10px;margin-top:4px}
+.az-opinion button{font-size:40px;border:2px solid #d6e6f2;border-radius:50%;width:64px;height:64px;background:#fff;cursor:pointer}.az-opinion button.sel{border-color:#2dbb5f;transform:scale(1.12)}
+@media (max-width:640px){.az-spot,.az-secret{grid-template-columns:repeat(4,1fr)}.az-cell{font-size:30px;height:60px}.az-eval{grid-template-columns:1fr}}
+mark.tl-hit{padding:0!important;margin:0!important;border-radius:4px;background:#ffe27a;color:#c2410c}
+mark.tl-hit{padding:0!important;margin:0!important;border-radius:3px;background:#ffe27a;color:#c2410c}
+
+/* ================= V41: قوانين المأمون ================= */
+.h38-rules-btn{margin-inline-start:6px;border:2px solid #e2b54a;background:#fff;color:#8a5a00;font-weight:900;font-size:12px;border-radius:999px;padding:3px 10px;cursor:pointer;vertical-align:middle;animation:rulesPulse 2.4s ease-in-out infinite}
+@keyframes rulesPulse{0%,100%{box-shadow:0 0 0 0 rgba(226,181,74,.5)}50%{box-shadow:0 0 0 6px rgba(226,181,74,0)}}
+.rules-ov{position:fixed;inset:0;z-index:140;display:grid;place-items:center;padding:14px;background:radial-gradient(circle at 50% 30%,rgba(25,120,190,.75),rgba(4,30,60,.92));animation:fadeIn .3s ease}
+.rules-ov.out{animation:fadeOut .3s ease forwards}
+.rules-card{position:relative;width:min(640px,100%);max-height:94vh;overflow:auto;background:linear-gradient(180deg,#fffdf4,#fff3cf);border:5px solid #e9b93a;border-radius:30px;padding:18px 20px 16px;box-shadow:0 30px 60px rgba(0,0,0,.45);animation:cardIn .55s cubic-bezier(.3,1.5,.5,1);direction:rtl}
+.rules-skip{position:absolute;top:10px;left:12px;border:0;background:rgba(11,58,102,.08);color:#0b3a66;border-radius:999px;padding:5px 12px;font-weight:800;cursor:pointer}
+.rules-top{display:flex;align-items:flex-end;gap:10px;margin-top:6px}
+.rules-mascot{width:96px;height:128px;object-fit:contain;object-position:bottom;filter:drop-shadow(0 8px 10px rgba(0,40,80,.25))}
+.rules-mascot.jump{animation:mJump .6s cubic-bezier(.3,1.5,.5,1)}.rules-mascot.cheer{animation:mCheer 1.2s ease}
+.rules-bubble{position:relative;flex:1;background:#fff;border:3px solid #19a7d8;border-radius:20px;padding:8px 12px;margin-bottom:22px}
+.rules-bubble::after{content:'';position:absolute;right:-12px;bottom:14px;border:10px solid transparent;border-left-color:#19a7d8;border-right:0}
+.rules-bubble b{display:block;font-size:22px;color:#0b3a66;font-family:var(--learn)}.rules-bubble span{font-family:var(--learn);color:#35506a;font-size:15px}
+.rules-stage{min-height:230px;display:grid;place-items:center}
+.rules-rule{text-align:center;animation:ruleIn .45s cubic-bezier(.3,1.4,.5,1)}
+@keyframes ruleIn{from{opacity:0;transform:translateX(-40px) scale(.9)}to{opacity:1;transform:none}}
+.rules-emoji{font-size:84px;line-height:1.1;animation:keyFloat 2.2s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(0,0,0,.18))}
+.rules-rule h3{margin:6px 0 4px;font-family:var(--learn);font-size:clamp(22px,3.4vw,30px);color:#0b3a66}
+.rules-rule p{margin:0 auto;max-width:520px;font-family:var(--learn);font-size:clamp(18px,2.6vw,22px);line-height:1.9;color:#2a4560}
+.rules-rule p b{color:#c2410c}.rules-rule small{display:block;margin-top:4px;color:#6b8296}
+.rules-final .rules-ready{margin-top:12px;font-size:24px!important;padding:12px 28px!important;animation:ctaPulse 1.6s ease-in-out infinite}
+.rules-dots{display:flex;justify-content:center;gap:6px;margin:8px 0}
+.rules-dots i{width:10px;height:10px;border-radius:50%;background:#e6d8b0;cursor:pointer;transition:.2s}
+.rules-dots i.done{background:#2dbb5f}.rules-dots i.on{background:#e9b93a;width:26px;border-radius:6px}
+.rules-nav{display:flex;justify-content:space-between;gap:10px}
+.rules-nav .big-btn{flex:1;font-size:18px!important;padding:10px!important;min-height:48px}
+.rules-ov .plus-star-rain{position:absolute;z-index:3}
+@media (max-width:520px){.rules-mascot{width:70px;height:96px}.rules-emoji{font-size:64px}.rules-stage{min-height:210px}.rules-bubble b{font-size:18px}}
+.rules-card{padding-top:44px}.rules-skip{z-index:5}
+.rules-hear{position:absolute;top:10px;right:12px;z-index:5;border:0;background:#e8f6fd;border-radius:50%;width:38px;height:38px;font-size:18px;cursor:pointer}
+/* V42: حرف الصيد داخل الدائرة — لا نقص للحروف النازلة تحت السطر (ل ع ي ن ج…) */
+#stageScreen .hunt-letter{line-height:1!important;overflow:visible!important;padding:0 0 .16em!important;font-size:50px!important}
+@media (max-width:760px){#stageScreen .hunt-letter{font-size:34px!important}}
